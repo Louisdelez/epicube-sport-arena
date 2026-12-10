@@ -1,0 +1,13 @@
+# Produits de compilation et versions empaquetées
+/target
+/dist
+
+# Captures d'essai
+/shots
+
+# Réglages du joueur (dernière adresse saisie)
+epicube-sport-arena.cfg
+
+# Système
+.DS_Store
+Thumbs.db

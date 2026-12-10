@@ -1,0 +1,51 @@
+# Compile, teste et empaquette Epicube Sport Arena sur macOS, Linux et Windows.
+# Se lance à chaque envoi sur GitHub ; les archives se téléchargent depuis la page de l'exécution.
+# Une étiquette de version (v0.1.0, v1.0.0...) publie en plus ces archives dans une release.
+name: Compilation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest : les Mac Apple Silicon (arm64) ; macos-15-intel : les Mac Intel (x86_64).
+        os: [macos-latest, macos-15-intel, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      # La version de Rust est fixée par rust-toolchain.toml.
+      - uses: dtolnay/rust-toolchain@1.98.0
+      - uses: Swatinem/rust-cache@v2
+      - name: Bibliothèques système (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libudev-dev
+      - name: Tests
+        run: cargo test --workspace
+      - name: Empaquetage (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: sh scripts/empaqueter.sh
+      - name: Empaquetage (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/empaqueter.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epicube-sport-arena-${{ matrix.os }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+      - name: Publication dans la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/*.zip

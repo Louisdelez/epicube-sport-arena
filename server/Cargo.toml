@@ -1,0 +1,15 @@
+[package]
+name = "epicube-sport-arena-server"
+version.workspace = true
+edition = "2021"
+
+[lib]
+name = "arena_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "epicube-sport-arena-server"
+path = "src/main.rs"
+
+[dependencies]
+shared = { package = "epicube-sport-arena-shared", path = "../shared" }

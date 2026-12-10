@@ -1,0 +1,12 @@
+# macOS : permet de trouver le chargeur Vulkan (MoltenVK installé par Homebrew)
+# quand le jeu est lancé directement, sans passer par `cargo run`.
+[target.'cfg(target_os = "macos")']
+rustflags = [
+    "-C", "link-arg=-Wl,-rpath,/usr/local/lib",
+    "-C", "link-arg=-Wl,-rpath,/opt/homebrew/lib",
+]
+
+# Windows : le runtime Visual C++ est inclus dans les exécutables. Sans cela, ils demandent
+# VCRUNTIME140.dll, absent d'un Windows qui n'a jamais installé le redistribuable Microsoft.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

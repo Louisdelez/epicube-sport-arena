@@ -1,0 +1,3 @@
+# Version de Rust avec laquelle le jeu est compilé et testé (la même en local et sur GitHub).
+[toolchain]
+channel = "1.98.0"

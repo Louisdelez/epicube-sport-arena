@@ -1,0 +1,17 @@
+[package]
+name = "epicube-sport-arena"
+version.workspace = true
+edition = "2021"
+
+[dependencies]
+shared = { package = "epicube-sport-arena-shared", path = "../shared" }
+arena_server = { package = "epicube-sport-arena-server", path = "../server" }
+glam.workspace = true
+wgpu = { version = "24", features = ["vulkan-portability"] }
+winit = "0.30"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+gilrs = "0.11"
+png = "0.17"
+log = "0.4"
+env_logger = "0.11"
